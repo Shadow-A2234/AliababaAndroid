@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Header Bar: Tombol Back (X) dan Judul Halaman -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:id="@+id/btn_close_reg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✕"
+                android:textColor="#333333"
+                android:textSize="20sp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Daftar"
+                android:textColor="#333333"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_centerInParent="true" />
+        </RelativeLayout>
+
+        <!-- 1. Dropdown Negara / Wilayah -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Negara / wilayah"
+            android:textColor="#999999"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_button_social"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🇮🇩  Indonesia"
+                android:textColor="#333333"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="▼"
+                android:textColor="#999999"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Negara yang sudah Anda pilih tidak dapat diubah lagi ⓘ"
+            android:textColor="#999999"
+            android:textSize="11sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 2. Baris Nama Depan & Nama Belakang (Berdampingan) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <!-- Nama Depan -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="@drawable/bg_button_social"
+                android:padding="10dp"
+                android:layout_marginEnd="6dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nama Depan"
+                    android:textColor="#999999"
+                    android:textSize="11sp"/>
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:text="Dark"
+                    android:textColor="#333333"
+                    android:textSize="14sp"
+                    android:inputType="textPersonName"/>
+            </LinearLayout>
+
+            <!-- Nama Belakang -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="@drawable/bg_button_social"
+                android:padding="10dp"
+                android:layout_marginStart="6dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nama Belakang"
+                    android:textColor="#999999"
+                    android:textSize="11sp"/>
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:text="Shadow"
+                    android:textColor="#333333"
+                    android:textSize="14sp"
+                    android:inputType="textPersonName"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 3. Kolom Kata Sandi / Password -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_button_social"
+            android:padding="10dp"
+            android:layout_marginBottom="24dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kata sandi"
+                android:textColor="#999999"
+                android:textSize="11sp"/>
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:text="password123"
+                    android:textColor="#333333"
+                    android:textSize="14sp"
+                    android:inputType="textPassword"
+                    android:layout_toStartOf="@id/img_eye_icon"/>
+                <TextView
+                    android:id="@+id/img_eye_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👁"
+                    android:layout_alignParentEnd="true"
+                    android:textColor="#666666"/>
+            </RelativeLayout>
+        </LinearLayout>
+
+        <!-- 4. Checkbox Ketentuan 1 -->
+        <CheckBox
+            android:id="@+id/cb_agree1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Saya setuju bahwa Alibaba.com adalah platform yang menghubungkan supplier dan pembeli untuk tujuan bisnis"
+            android:textColor="#666666"
+            android:textSize="12sp"
+            android:checked="true"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Checkbox Ketentuan 2 -->
+        <CheckBox
+            android:id="@+id/cb_agree2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Juga ingin mendorong lebih banyak pertumbuhan bisnis melalui penjualan di Alibaba.com"
+            android:textColor="#666666"
+            android:textSize="12sp"
+            android:checked="true"
+            android:layout_marginBottom="28dp" />
+
+        <!-- 5. Tombol Selesai Oranye -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_selesai"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_button_orange"
+            android:text="Selesai"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:padding="0dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Catatan Footer Legal kecil -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dengan membuat akun ini, saya setuju untuk mematuhi Perjanjian Keanggotaan Gratis Alibaba.com. Saya ingin menerima email keanggotaan dan layanan."
+            android:textColor="#999999"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:layout_marginBottom="40dp"/>
+
+        <!-- Tautan Masuk di paling bawah -->
+        <TextView
+            android:id="@+id/tv_link_masuk"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Masuk"
+            android:textColor="#FF6600"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:layout_marginBottom="20dp" />
+
+    </LinearLayout>
+</ScrollView>

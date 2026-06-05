@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F4F4">
+
+    <!-- 1. HEADER ATAS (Troli & Kirim Ke ID) -->
+    <LinearLayout
+        android:id="@+id/layout_cart_header"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#FFFFFF"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/btn_back_cart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="❮"
+            android:textColor="#1F1F1F"
+            android:textSize="18sp"
+            android:padding="4dp"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Troli(1)"
+                android:textColor="#1F1F1F"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-black"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📍 Kirim ke ID"
+                android:textColor="#757575"
+                android:textSize="11sp"
+                android:layout_marginTop="1dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="♡"
+            android:textColor="#1F1F1F"
+            android:textSize="22sp"/>
+    </LinearLayout>
+
+    <!-- 2. SCROLLABLE CONTENT BODY -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/layout_cart_header"
+        app:layout_constraintBottom_toTopOf="@id/layout_bottom_checkout_zone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <!-- KARTU PRODUK UTAMA (Dinamis Sesuai Pilihan) -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginHorizontal="12dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FFFFFF"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <!-- Baris Nama Toko -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <CheckBox
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:buttonTint="#FF6600"/>
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:text="Ningbo Haozhushou Commo ❯"
+                            android:textColor="#1F1F1F"
+                            android:textSize="14sp"
+                            android:fontFamily="sans-serif-black"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="•••"
+                            android:textColor="#999999"
+                            android:textSize="14sp"/>
+                    </LinearLayout>
+
+                    <!-- Info Detil Barang -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp">
+
+                        <CheckBox
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:checked="true"
+                            android:buttonTint="#FF6600"/>
+
+                        <!-- 🌟 ID GAMBAR UTAMA -->
+                        <ImageView
+                            android:id="@+id/img_cart_product"
+                            android:layout_width="90dp"
+                            android:layout_height="90dp"
+                            android:src="@drawable/img_search_mesincuci"
+                            android:scaleType="fitCenter"
+                            android:layout_marginStart="4dp"
+                            android:background="#F9F9F9"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginStart="12dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Guaranteed"
+                                android:textColor="#FF6600"
+                                android:textSize="9sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_button_social"
+                                android:backgroundTint="#FFF0E5"
+                                android:paddingHorizontal="4dp"
+                                android:paddingVertical="1dp"/>
+
+                            <!-- 🌟 ID JUDUL UTAMA -->
+                            <TextView
+                                android:id="@+id/tv_cart_product_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Mesin Cuci Mini Portabel 9L Lipat Dengan Pengering"
+                                android:textColor="#1F1F1F"
+                                android:textSize="13sp"
+                                android:fontFamily="sans-serif-medium"
+                                android:layout_marginTop="4dp"
+                                android:maxLines="2"/>
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Minimal pesanan: 4 Buah"
+                                android:textColor="#757575"
+                                android:textSize="12sp"
+                                android:layout_marginTop="2dp"/>
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="🔥 Baru terjual 31"
+                                android:textColor="#FF4400"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="2dp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Spinner Varian -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ungu, EU, 220-240V ∨"
+                        android:textColor="#555555"
+                        android:textSize="12sp"
+                        android:background="@drawable/bg_button_social"
+                        android:backgroundTint="#F5F5F5"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="5dp"
+                        android:layout_marginStart="36dp"
+                        android:layout_marginTop="8dp"/>
+
+                    <!-- Baris Harga & Stepper Kuantitas -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginStart="36dp">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <!-- 🌟 ID TEXT HARGA -->
+                            <TextView
+                                android:id="@+id/tv_cart_product_price"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rp192.354 /Buah"
+                                android:textColor="#1F1F1F"
+                                android:textSize="14sp"
+                                android:fontFamily="sans-serif-black"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rp213.806  potongan 10%"
+                                android:textColor="#999999"
+                                android:textSize="11sp"/>
+                        </LinearLayout>
+
+                        <!-- Stepper Kuantitas -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_button_social"
+                            android:backgroundTint="#FFFFFF"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true">
+                            <TextView android:layout_width="32dp" android:layout_height="match_parent" android:text="🗑️" android:gravity="center" android:textSize="12sp"/>
+                            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#E0E0E0"/>
+                            <TextView android:layout_width="32dp" android:layout_height="match_parent" android:text="1" android:textColor="#1F1F1F" android:gravity="center" android:textStyle="bold" android:textSize="13sp"/>
+                            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#E0E0E0"/>
+                            <TextView android:layout_width="32dp" android:layout_height="match_parent" android:text="+" android:textColor="#1F1F1F" android:gravity="center" android:textSize="14sp"/>
+                        </LinearLayout>
+                    </RelativeLayout>
+
+                    <!-- Peringatan Minimum Order -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_button_social"
+                        android:backgroundTint="#FFF0F2"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="10dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginStart="36dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="⚠️"
+                            android:textSize="11sp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="3 item lagi untuk lanjut checkout "
+                            android:textColor="#E74C3C"
+                            android:textSize="11sp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lihat opsi"
+                            android:textColor="#E74C3C"
+                            android:textSize="11sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- BLOK PROTEKSI PESANAN TRADE ASSURANCE -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginHorizontal="12dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FFFFFF"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Proteksi pesanan Alibaba.com"
+                            android:textColor="#1F1F1F"
+                            android:textSize="15sp"
+                            android:fontFamily="sans-serif-black"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="❯"
+                            android:textColor="#999999"
+                            android:layout_alignParentEnd="true"/>
+                    </RelativeLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Hanya pesanan yang dibuat dan dibayar melalui Alibaba.com yang dapat menikmati proteksi gratis dari 🔸 Trade Assurance"
+                        android:textColor="#666666"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="2dp"/>
+
+                    <!-- Row 3 Kolom Proteksi -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="3"
+                        android:layout_marginTop="16dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🛡️" android:textSize="20sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Transaksi aman" android:textColor="#1F1F1F" android:textSize="11sp" android:gravity="center" android:layout_marginTop="6dp" android:textStyle="bold"/>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🚚" android:textSize="20sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jaminan\npengiriman" android:textColor="#1F1F1F" android:textSize="11sp" android:gravity="center" android:layout_marginTop="6dp" android:textStyle="bold"/>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💵" android:textSize="20sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Perlindungan\nuang kembali" android:textColor="#1F1F1F" android:textSize="11sp" android:gravity="center" android:layout_marginTop="6dp" android:textStyle="bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 3. ZONE INFO DISKON & BAYAR SEKARANG -->
+    <LinearLayout
+        android:id="@+id/layout_bottom_checkout_zone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:orientation="vertical"
+        android:elevation="12dp"
+        app:layout_constraintBottom_toTopOf="@id/layout_bottom_nav_cart">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:background="#FFF5EF"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+            <CheckBox
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:scaleX="0.8"
+                android:scaleY="0.8"
+                android:buttonTint="#FF6600"/>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Anda berhak dapatkan diskon ongkir senilai Rp270.413"
+                android:textColor="#FF6600"
+                android:textSize="11sp"
+                android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ⓘ" android:textColor="#999999" android:textSize="12sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <CheckBox
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:buttonTint="#FF6600"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Semua"
+                android:textColor="#1F1F1F"
+                android:textSize="14sp"
+                android:layout_marginStart="4dp"
+                android:fontFamily="sans-serif-medium"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:layout_marginEnd="16dp"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Rp378.217 ∨"
+                    android:textColor="#1F1F1F"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-black"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Termasuk ongkir"
+                    android:textColor="#999999"
+                    android:textSize="11sp"/>
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_checkout_submit"
+                android:layout_width="140dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_button_orange"
+                android:text="Bayar sekarang"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-black" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 4. BOTTOM NAVIGATION BAR -->
+    <LinearLayout
+        android:id="@+id/layout_bottom_nav_cart"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#FFFFFF"
+        android:elevation="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:id="@+id/nav_beranda"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="🏠\nBeranda"
+            android:textColor="#666666"
+            android:textSize="11sp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="🛡️\nGuaranteed" android:textColor="#666666" android:textSize="11sp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="💬\nPesan" android:textColor="#666666" android:textSize="11sp"/>
+
+        <TextView
+            android:id="@+id/nav_troli"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="🛒\nTroli"
+            android:textColor="#FF6600"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-black"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="👤\nAlibaba Sa..." android:textColor="#666666" android:textSize="11sp"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema Utama: Gunakan NoActionBar agar bar atas bawaan tidak muncul -->
+    <style name="Theme.AlibabaClone" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/alibaba_orange</item>
+        <item name="colorPrimaryVariant">#E04600</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Set Status Bar Transparan/Oranye sesuai kebutuhan -->
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

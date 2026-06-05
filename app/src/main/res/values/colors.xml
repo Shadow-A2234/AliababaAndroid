@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warna Utama Alibaba -->
+    <color name="alibaba_orange">#FF5000</color>
+    <color name="alibaba_orange_light">#FFECE2</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#121212</color>
+    <color name="gray_text">#666666</color>
+    <color name="gray_bg">#F5F5F5</color>
+    <color name="border_color">#E2E8F0</color>
+</resources>

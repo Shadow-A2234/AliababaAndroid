@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F4F4">
+
+    <!-- 1. HEADER UTAMA PUTIH (Tab Mode AI, Produk, dll) -->
+    <LinearLayout
+        android:id="@+id/layout_top_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:orientation="vertical"
+        android:paddingTop="12dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Tab Bar Atas -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Mode AI" android:textColor="#666666" android:gravity="center" android:textSize="15sp"/>
+
+            <!-- Tab Produk Aktif dengan Garis Oranye Bawah -->
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Produk" android:textColor="#1F1F1F" android:textSize="15sp" android:fontFamily="sans-serif-black"/>
+                <View android:layout_width="24dp" android:layout_height="3dp" android:background="#FF6600" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Produsen" android:textColor="#666666" android:gravity="center" android:textSize="15sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Global" android:textColor="#666666" android:gravity="center" android:textSize="15sp"/>
+        </LinearLayout>
+
+        <!-- SEARCH BAR KAPSUL FIGMA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_button_social"
+            android:backgroundTint="#FFFFFF"
+            android:elevation="0dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="14dp"
+            android:paddingRight="2dp"
+            style="?android:attr/textViewStyle">
+
+            <ImageView android:layout_width="25dp" android:layout_height="25dp" android:src="@drawable/camera_ic"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="casing untuk Huawei Mate X6 ..."
+                android:textColor="#999999"
+                android:textSize="14sp" />
+
+            <ImageView android:layout_width="25dp" android:layout_height="25dp" android:src="@drawable/ic_mic" />
+
+            <!-- Tombol Cari Bulat Oranye -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                app:cardCornerRadius="20dp"
+                app:cardBackgroundColor="#FF6600"
+                app:cardElevation="0dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔍" android:textColor="#FFFFFF" android:layout_gravity="center" android:textSize="14sp"/>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 2. SCROLLABLE CONTENT BODY -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/layout_top_header"
+        app:layout_constraintBottom_toTopOf="@id/layout_bottom_nav">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="80dp">
+
+            <!-- PUTIH UTAMA ATAS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#FFFFFF"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="16dp">
+
+                <!-- 3 MENU UTAMA -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="3"
+                    android:layout_marginTop="8dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/ic_menu_kategori"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kategori" android:textSize="12sp" android:textColor="#1F1F1F" android:layout_marginTop="4dp" android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/ic_menu_penawaran"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Minta\nPenawaran" android:textSize="12sp" android:textColor="#1F1F1F" android:gravity="center" android:layout_marginTop="4dp" android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <ImageView android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/ic_menu_peringkat"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Peringkat\nTeratas" android:textSize="12sp" android:textColor="#1F1F1F" android:gravity="center" android:layout_marginTop="4dp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- BANNER KEMBAR SOFT ORANYE -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="20dp"
+                    android:weightSum="2">
+                    <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" app:cardCornerRadius="14dp" app:cardElevation="0dp" app:cardBackgroundColor="#FFF5EF">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="10dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GRATIS ongkir" android:textColor="#1F1F1F" android:fontFamily="sans-serif-black" android:textSize="13sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="pada pesanan pertama..." android:textColor="#757575" android:textSize="11sp"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                    <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp" app:cardCornerRadius="14dp" app:cardElevation="0dp" app:cardBackgroundColor="#FFF5EF">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:padding="10dp" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jaminan uang\nkembali" android:textColor="#1F1F1F" android:fontFamily="sans-serif-black" android:textSize="13sp" android:lineSpacingExtra="1dp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="hingga 60 hari" android:textColor="#757575" android:textSize="11sp"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- PIL FILTER HORIZONTAL -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="20dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💖 Pilihan untuk Anda" android:background="@drawable/bg_button_social" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:textSize="12sp" android:textColor="#1F1F1F" android:fontFamily="sans-serif-black" android:layout_marginEnd="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔥 Promo Terbaik" android:background="@drawable/bg_button_social" android:backgroundTint="#F5F5F5" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:textSize="12sp" android:textColor="#666666" android:layout_marginEnd="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🚚 GRATIS" android:background="@drawable/bg_button_social" android:backgroundTint="#F5F5F5" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:textSize="12sp" android:textColor="#666666"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- GRID PRODUK SEBENARNYA (BARIS 1) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:paddingHorizontal="12dp"
+                android:weightSum="2">
+
+                <!-- PRODUK 1: Tablet PC Android (Bisa diklik ke Detail) -->
+                <LinearLayout
+                    android:id="@+id/item_produk_tablet"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="#FFFFFF"
+                    android:padding="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="140dp">
+                        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/img_produk_tablet" android:scaleType="fitCenter"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● LIVE" android:background="#FF4400" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" android:paddingHorizontal="6dp" android:paddingVertical="2dp" android:layout_margin="4dp"/>
+                    </RelativeLayout>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tablet PC Android Original 1..." android:textColor="#1F1F1F" android:textSize="13sp" android:maxLines="1" android:layout_marginTop="6dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rp1.045.594-1.099.677" android:textColor="#1F1F1F" android:fontFamily="sans-serif-black" android:textSize="14sp" android:layout_marginTop="2dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Verified PRO • 10 thn • CN" android:textColor="#3A78E2" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+
+                <!-- PRODUK 2: Casing Keyboard iFacemall (Bisa diklik ke Detail) -->
+                <LinearLayout
+                    android:id="@+id/item_produk_keyboard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="#FFFFFF"
+                    android:padding="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="140dp">
+                        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/img_produk_keyboard" android:scaleType="fitCenter"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="iFacemall" android:background="#FFCC00" android:textColor="#1F1F1F" android:textSize="10sp" android:textStyle="bold" android:paddingHorizontal="6dp" android:paddingVertical="2dp" android:layout_margin="4dp"/>
+                    </RelativeLayout>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Casing Keyboard IFacemall ..." android:textColor="#1F1F1F" android:textSize="13sp" android:maxLines="1" android:layout_marginTop="6dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rp651.514-723.624" android:textColor="#1F1F1F" android:fontFamily="sans-serif-black" android:textSize="14sp" android:layout_marginTop="2dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Verified • 3 thn • CN" android:textColor="#3A78E2" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- GRID PRODUK SEBENARNYA (BARIS 2) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:paddingHorizontal="12dp"
+                android:weightSum="2">
+
+                <!-- PRODUK 3: Smartphone S25 Ultra (Bisa diklik ke Detail) -->
+                <LinearLayout
+                    android:id="@+id/item_produk_s25"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="#FFFFFF"
+                    android:padding="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
+                    <ImageView android:layout_width="match_parent" android:layout_height="140dp" android:src="@drawable/img_produk_s25_ultra" android:scaleType="fitCenter"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Smartphone S25 Ultra 5G MTK..." android:textColor="#1F1F1F" android:textSize="13sp" android:maxLines="1" android:layout_marginTop="6dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rp3.583.003" android:textColor="#1F1F1F" android:fontFamily="sans-serif-black" android:textSize="14sp" android:layout_marginTop="2dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Verified • 20 thn • CN" android:textColor="#3A78E2" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+
+                <!-- PRODUK 4: Casing Shopee Tunggal Sesuai Perbaikan (Bisa diklik ke Detail) -->
+                <LinearLayout
+                    android:id="@+id/item_produk_casing"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="#FFFFFF"
+                    android:padding="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="140dp">
+                        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/img_produk_casing_shopee" android:scaleType="fitCenter"/>
+                    </RelativeLayout>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ponsel s25 ultra 5g dengan..." android:textColor="#1F1F1F" android:textSize="13sp" android:maxLines="1" android:layout_marginTop="6dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rp720.202" android:textColor="#1F1F1F" android:fontFamily="sans-serif-black" android:textSize="14sp" android:layout_marginTop="2dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Verified • 1 thn • CN" android:textColor="#3A78E2" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 3. BANNER FLOATING MASUK -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_floating_login"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="12dp"
+        app:cardCornerRadius="25dp"
+        app:cardElevation="4dp"
+        app:layout_constraintBottom_toTopOf="@id/layout_bottom_nav">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#FFF0E5"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Pengiriman GRATIS pada pesanan pertama Anda"
+                android:textColor="#FF6600"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_floating_masuk"
+                android:layout_width="84dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_button_orange"
+                android:text="Masuk"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- 4. BOTTOM NAVIGATION BAR -->
+    <LinearLayout
+        android:id="@+id/layout_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#FFFFFF"
+        android:elevation="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="🔸\nBeranda" android:textColor="#FF6600" android:textSize="11sp" android:fontFamily="sans-serif-black" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="🛡️\nGuaranteed" android:textColor="#666666" android:textSize="11sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="💬\nPesan" android:textColor="#666666" android:textSize="11sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="🛒\nTroli" android:textColor="#666666" android:textSize="11sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="👤\nAlibaba Sa..." android:textColor="#666666" android:textSize="11sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
